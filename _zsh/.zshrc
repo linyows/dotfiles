@@ -153,6 +153,9 @@ RPROMPT='%F{243}%n@%m %F{32}$PWD%f'
 # Aliases / functions {{{
 [[ -f $HOME/.zsh/func/misc.zsh ]] && source $HOME/.zsh/func/misc.zsh
 [[ -f $HOME/.zsh_aliases ]] && source $HOME/.zsh_aliases
+
+# Remote Control 中に Mac がアイドルスリープしないよう、claude の実行中は caffeinate する
+(( $+commands[caffeinate] )) && alias claude='caffeinate -i claude'
 # }}}
 
 # Plugins (brew install zsh-autosuggestions zsh-syntax-highlighting) {{{

@@ -7,9 +7,6 @@
 [submodule "_zsh/plugin/z"]
 	path = _zsh/plugin/z
 	url = https://github.com/rupa/z.git
-[submodule "_zsh/plugin/auto-fu"]
-	path = _zsh/plugin/auto-fu
-	url = https://github.com/hchbaw/auto-fu.zsh.git
 [submodule "lib/git-now"]
 	path = lib/git-now
 	url = https://github.com/iwata/git-now.git

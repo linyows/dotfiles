@@ -201,4 +201,3 @@ source "$HOME/.cargo/env"
 
 # anyenv
 eval "$(anyenv init -)"
-. "$HOME/.cargo/env"

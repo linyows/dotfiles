@@ -1,3 +1,7 @@
+# The following lines were added by Docker Desktop to add commands to your PATH.
+export PATH="$PATH:$HOME/.docker/bin"
+# End of Docker Desktop section.
+
 source ~/.bashrc
 #source ~/.user_config/bashmarks/bashmarks.sh
 
@@ -44,4 +48,4 @@ export FLEETCTL_ENDPOINT=http://172.17.8.101:4001
 export KUBERNETES_MASTER=http://172.17.8.101:8080
 
 export PATH="/usr/local/opt/mysql@5.6/bin:$PATH"
-source "$HOME/.cargo/env"
+. "$HOME/.cargo/env"

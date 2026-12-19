@@ -7,9 +7,6 @@
 [submodule "lib/git-flow-completion"]
 	path = lib/git-flow-completion
 	url = https://github.com/bobthecow/git-flow-completion.git
-[submodule "_vimperator/colors/indigo"]
-	path = _vimperator/colors/indigo
-	url = https://github.com/vimpr/vimperator-colors.git
 [submodule "_zsh/plugin/z"]
 	path = _zsh/plugin/z
 	url = https://github.com/rupa/z.git

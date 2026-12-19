@@ -19,13 +19,8 @@
 /_vim/tmp/plugin/**/*
 /_vim/tmp/viminfo.txt
 
-# .vimperator
-/_vimperator/info/*
-/_vimperator/info/default/*
-
 /history/*
 
-/_config/keypass
 /_config/karabiner/automatic_backups/*.json
 
 /_zsh/oh-my-zsh/plugins

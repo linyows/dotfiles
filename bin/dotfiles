@@ -247,21 +247,6 @@ link_for_mac() {
         fi
         ln -fsv $HOME/$DIR/_vim/.gvimrc_first.vim $HOME/.gvimrc_first.vim
 
-        # vimperator
-        if [ -L $HOME/.vimperatorrc ]; then
-            rm -rf $HOME/.vimperatorrc
-        elif [ -f $HOME/.vimperatorrc ]; then
-            mv $HOME/.vimperatorrc $BACKUP_PATH
-        fi
-        ln -fsv $HOME/$DIR/_vimperator/.vimperatorrc $HOME/.vimperatorrc
-
-        if [ -L $HOME/.vimperator ]; then
-            rm -rf $HOME/.vimperator
-        elif [ -d $HOME/.vimperator ]; then
-            mv $HOME/.vimperator $BACKUP_PATH
-        fi
-        ln -fsv $HOME/$DIR/_vimperator $HOME/.vimperator
-
         if [ -L $HOME/Brewfile ]; then
             rm -rf $HOME/Brewfile
         elif [ -f $HOME/Brewfile ]; then

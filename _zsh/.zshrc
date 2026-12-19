@@ -124,7 +124,6 @@ if (( $+commands[peco] )); then
   bindkey '^s' peco-src
   bindkey '^k' peco-snippets
   bindkey '^b' peco-bd
-  bindkey '^a' peco-keypass
   bindkey '^v' peco-open-by-vim
 fi
 # }}}

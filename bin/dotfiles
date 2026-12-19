@@ -85,14 +85,14 @@ link_zsh() {
     elif [ -f $HOME/.zshrc ]; then
         mv $HOME/.zshrc $BACKUP_PATH
     fi
-    ln -fsv $HOME/$DIR/_zsh/slim/.zshrc $HOME/.zshrc
+    ln -fsv $HOME/$DIR/_zsh/.zshrc $HOME/.zshrc
 
     if [ -L $HOME/.zshenv ]; then
         rm -rf  $HOME/.zshenv
     elif [ -f $HOME/.zshenv ]; then
         mv $HOME/.zshenv $BACKUP_PATH
     fi
-    ln -fsv $HOME/$DIR/_zsh/slim/.zshenv $HOME/.zshenv
+    ln -fsv $HOME/$DIR/_zsh/.zshenv $HOME/.zshenv
 
     if [ -L $HOME/.zsh_aliases ]; then
         rm -rf  $HOME/.zsh_aliases

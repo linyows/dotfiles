@@ -85,14 +85,14 @@ link_zsh() {
     elif [ -f $HOME/.zshrc ]; then
         mv $HOME/.zshrc $BACKUP_PATH
     fi
-    ln -fsv $HOME/$DIR/_zsh/.zshrc $HOME/.zshrc
+    ln -fsv $HOME/$DIR/_zsh/slim/.zshrc $HOME/.zshrc
 
     if [ -L $HOME/.zshenv ]; then
         rm -rf  $HOME/.zshenv
     elif [ -f $HOME/.zshenv ]; then
         mv $HOME/.zshenv $BACKUP_PATH
     fi
-    ln -fsv $HOME/$DIR/_zsh/.zshenv $HOME/.zshenv
+    ln -fsv $HOME/$DIR/_zsh/slim/.zshenv $HOME/.zshenv
 
     if [ -L $HOME/.zsh_aliases ]; then
         rm -rf  $HOME/.zsh_aliases
@@ -101,12 +101,10 @@ link_zsh() {
     fi
     ln -f $HOME/$DIR/_zsh/.zsh_aliases $HOME/.zsh_aliases
 
+    # oh-my-zsh is no longer used
     if [ -L $HOME/.oh-my-zsh ]; then
-        rm -rf $HOME/.oh-my-zsh
-    elif [ -d $HOME/.oh-my-zsh ]; then
-        mv $HOME/.oh-my-zsh $BACKUP_PATH
+        rm -f $HOME/.oh-my-zsh
     fi
-    ln -fsv $HOME/$DIR/_zsh/oh-my-zsh $HOME/.oh-my-zsh
 
     if [ -L $HOME/.zsh ]; then
         rm -rf $HOME/.zsh
@@ -318,10 +316,9 @@ link_for_mac() {
           ln -fsv $HOME/$DIR/_config/bat $HOME/.config/bat/config
         fi
 
-        if [ ! -f $HOME/.config/eza ]; then
-          brew install eza font-hackgen-nerd
-          mkdir $HOME/.config/eza
-          ln -fs $HOME/.dotfiles/eza-themes/themes/default.yml $HOME/.config/eza/theme.yml
+        if [ ! -e $HOME/.config/eza/theme.yml ]; then
+          mkdir -p $HOME/.config/eza
+          ln -fs $HOME/$DIR/eza-themes/themes/default.yml $HOME/.config/eza/theme.yml
         fi
     fi
 }
@@ -332,11 +329,6 @@ setup_vim() {
 }
 
 setup_go() {
-    if [ `which go >/dev/null 2>&1 ; echo $?` -eq 1 ]; then
-        brew install go
-    else
-        brew upgrade go
-    fi
     go install golang.org/x/tools/gopls@latest
     go install golang.org/x/tools/cmd/godoc@latest
     go install golang.org/x/tools/cmd/goimports@latest
@@ -366,33 +358,42 @@ setup_ruby() {
 
 setup_nodejs() {
     if [ -d /Users ]; then
-        if [ `which nodebrew >/dev/null 2>&1 ; echo $?` -eq 1 ]; then
-            brew install nodebrew
-            mkdir ~/.nodebrew
-        else
-            brew upgrade nodebrew
-        fi
+        mkdir -p ~/.nodebrew/src
         nodebrew install-binary stable
+        nodebrew use stable
     fi
 }
 
-setup_homebrew_and_install_pkgs() {
+setup_homebrew() {
     # https://brew.sh/
-    if [ -d /Users ]; then
-        if [ `which brew >/dev/null 2>&1 ; echo $?` -eq 1 ]; then
-            /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-        else
-            notice "Skip homebrew setup"
-        fi
-        if [ $HOMEBREW_GITHUB_API_TOKEN == '' ]; then
-            notice "Please set: HOMEBREW_GITHUB_API_TOKEN"
-        else
-            list=`cat $HOME/$DIR/brewlist`
-            for pkg in $list; do
-              brew install pkg
-            done
-        fi
+    if [ ! -d /Users ]; then
+        return
     fi
+    if ! command -v brew >/dev/null 2>&1; then
+        info "Install Homebrew."
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    else
+        notice "Skip homebrew setup"
+    fi
+    # Make brew available in this script (Apple Silicon / Intel)
+    if [ -x /opt/homebrew/bin/brew ]; then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+    elif [ -x /usr/local/bin/brew ]; then
+        eval "$(/usr/local/bin/brew shellenv)"
+    fi
+}
+
+install_pkgs() {
+    if [ ! -d /Users ]; then
+        return
+    fi
+    info "Install packages with Brewfile."
+    brew bundle --file=$HOME/$DIR/Brewfile
+}
+
+setup_homebrew_and_install_pkgs() {
+    setup_homebrew
+    install_pkgs
 }
 
 print_bye() {
@@ -420,11 +421,14 @@ case "$1" in
         setup_nodejs
         setup_ruby
         ;;
+    brew)
+        setup_homebrew_and_install_pkgs
+        ;;
     *)
         init
+        setup_homebrew_and_install_pkgs
         link
         link_for_mac
-        setup_homebrew_and_install_pkgs
         setup_vim
         setup_go
         setup_nodejs
